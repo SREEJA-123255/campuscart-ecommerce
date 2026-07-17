@@ -9,7 +9,12 @@
 
 require("dotenv").config();
 const mongoose = require("mongoose");
+const dns = require("dns");
 const Product = require("../models/Product");
+
+// Some WiFi/hostel networks block default DNS SRV lookups for mongodb+srv://
+// Using Google's DNS fixes this (same fix already used in config/db.js)
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const demoProducts = [
     {
@@ -69,8 +74,8 @@ const seedProducts = async () => {
 
         for (const item of demoProducts) {
             await Product.findOneAndUpdate(
-                { name: item.name }, 
-                { $set: item },
+                { name: item.name }, // match by name
+                { $set: item }, // insert or update
                 { upsert: true, new: true }
             );
             console.log(`Seeded: ${item.name}`);
