@@ -1,0 +1,91 @@
+/* =====================================================
+   GLOBAL — Font, Variables, Reset Only
+   (No component styles — those go in pages.css)
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --primary: #F43F5E;
+  --primary-dark: #E11D48;
+  --primary-light: #FFE4E6;
+  --blue: #2563EB;
+  --blue-dark: #1D4ED8;
+  --sky: #3B82F6;
+  --blue-light: #DBEAFE;
+  --navy: #0F172A;
+  --navy-light: #1E293B;
+
+  
+  --text: #334155;
+  --text-light: #64748B;
+  --bg: #F1F5F9;
+  --white: #FFFFFF;
+  --border: #E2E8F0;
+
+  --success: #22C55E;
+  --success-light: #DCFCE7;
+  --warning: #F59E0B;
+  --warning-light: #FEF3C7;
+  --info: #0EA5E9;
+
+  --shadow: 0 4px 20px rgba(15,23,42,0.08);
+  --shadow-hover: 0 14px 40px rgba(15,23,42,0.16);
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button { font-family: inherit; cursor: pointer; border: none; }
+
+img { max-width: 100%; display: block; }
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 70px auto;
+}
+
+/* =====================================================
+   Notification
+===================================================== */
+.notification {
+  position: fixed;
+  top: 90px;
+  right: 25px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  padding: 16px 28px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 15px;
+  z-index: 9999;
+  box-shadow: 0 8px 30px rgba(244,63,94,0.35);
+  animation: slideIn 0.35s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(120px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
