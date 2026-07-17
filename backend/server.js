@@ -1,5 +1,6 @@
 const path = require("path");
 require("dotenv").config({ path: path.resolve(__dirname, ".env") });
+console.log("DEBUG MONGO:", process.env.MONGODB_URI ? "FOUND ✅" : "NOT FOUND ❌");
 
 const express = require("express");
 const cors = require("cors");
