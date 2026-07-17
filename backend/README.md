@@ -1,284 +1,76 @@
 # CampusCart Backend
 
-CampusCart Backend is an E-commerce platform backend developed using **Node.js, Express.js, and MongoDB**. It provides APIs for user authentication, product management, cart, wishlist, and order management.
+Backend for CampusCart — a student-to-student marketplace app. Built with Node.js, Express, and MongoDB.
 
-## Developer
-
-**Kilari Sreeja**
-
-Role: Backend Developer
-
-Responsibilities:
-- User Authentication
-- Product Management
-- Cart Management
-- Wishlist Management
-- Order Management
-- MongoDB Database Integration
-- REST API Development
+**Developer:** Kilari Sreeja
 
 ---
 
-# Tech Stack
+## Tech Stack
 
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JWT (jsonwebtoken)
-- bcrypt
-- dotenv
-- cors
-- nodemon
+Node.js, Express, MongoDB, Mongoose, JWT, bcrypt, dotenv, cors
 
 ---
 
-# Project Structure
+## How to Run This Project
 
-```
-backend
-│
-├── config
-│   └── db.js
-│
-├── controllers
-│   ├── userController.js
-│   ├── productController.js
-│   ├── cartController.js
-│   ├── wishlistController.js
-│   └── orderController.js
-│
-├── middleware
-│   └── authMiddleware.js
-│
-├── models
-│   ├── User.js
-│   ├── Product.js
-│   ├── Cart.js
-│   ├── Wishlist.js
-│   └── Order.js
-│
-├── routes
-│   ├── userRoutes.js
-│   ├── productRoutes.js
-│   ├── cartRoutes.js
-│   ├── wishlistRoutes.js
-│   └── orderRoutes.js
-│
-├── .env
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── README.md
-└── server.js
-```
-
----
-
-# Features
-
-## User Authentication
-
-- User Registration
-- User Login
-- Password Hashing using bcrypt
-- JWT Authentication
-
----
-
-## Product Management
-
-- Add Product
-- Get All Products
-- Get Product By ID
-- Update Product
-- Delete Product
-
----
-
-## Cart Management
-
-- Add Product to Cart
-- View Cart
-- Update Cart Quantity
-- Remove Cart Item
-
----
-
-## Wishlist Management
-
-- Add Product to Wishlist
-- View Wishlist
-- Remove Wishlist Item
-
----
-
-## Order Management
-
-- Place Order
-- View All Orders
-- View Order By ID
-
----
-
-## Security
-
-- JWT Protected Routes
-- Password Hashing
-- Environment Variables using dotenv
-
----
-
-# Installation
-
-## 1. Clone Repository
-
-```bash
-git clone https://github.com/your-username/campuscart-ecommerce.git
-```
-
-Move to backend folder
-
+**1. Install packages**
 ```bash
 cd backend
-```
-
----
-
-## 2. Install Packages
-
-```bash
 npm install
 ```
 
----
-
-## 3. Create .env File
-
-Create a `.env` file inside backend folder.
-
-```
-MONGO_URL=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
+**2. Create a `.env` file** inside the `backend` folder:
+```dotenv
 PORT=5000
+MONGODB_URI=<ask team lead for the shared MongoDB connection string>
+JWT_SECRET=<ask team lead for the shared secret key>
+```
+⚠️ Everyone on the team must use the **same** `MONGODB_URI` and `JWT_SECRET`. If your values are different, products and logins won't work across team members.
+
+**3. (Optional) Add demo products**
+```bash
+node seed/seedProducts.js
 ```
 
----
-
-## 4. Run Project
-
+**4. Start the server**
 ```bash
 npm run dev
 ```
-
----
-
-# Output
-
+You should see:
 ```
-Server running on port 5000
 MongoDB Connected
+Server running on port 5000
 ```
 
 ---
 
-# API Endpoints
+## Main API Routes
 
-## User APIs
+| Method | Route | Purpose |
+|---|---|---|
+| POST | /api/users/register | Register a new user |
+| POST | /api/users/login | Login |
+| GET | /api/products | Get all products |
+| POST | /api/products/add | Add a product (login required) |
+| GET | /api/products/my | Get your own products |
+| POST | /api/cart/add | Add to cart |
+| POST | /api/wishlist/add | Add to wishlist |
+| POST | /api/orders/place | Place an order |
 
-| Method | Endpoint |
-|---------|----------|
-| POST | /api/users/register |
-| POST | /api/users/login |
-
----
-
-## Product APIs
-
-| Method | Endpoint |
-|---------|----------|
-| POST | /api/products/add |
-| GET | /api/products |
-| GET | /api/products/:id |
-| PUT | /api/products/:id |
-| DELETE | /api/products/:id |
+Protected routes need a header: `Authorization: Bearer <token>`
 
 ---
 
-## Cart APIs
+## Common Errors & Fixes
 
-| Method | Endpoint |
-|---------|----------|
-| POST | /api/cart/add |
-| GET | /api/cart |
-| PUT | /api/cart/:id |
-| DELETE | /api/cart/:id |
-
----
-
-## Wishlist APIs
-
-| Method | Endpoint |
-|---------|----------|
-| POST | /api/wishlist/add |
-| GET | /api/wishlist |
-| DELETE | /api/wishlist/:id |
+| Error | Fix |
+|---|---|
+| `uri parameter... got "undefined"` | `.env` is missing `MONGODB_URI`, or the name is spelled wrong |
+| `querySrv ECONNREFUSED` | Your WiFi is blocking MongoDB. Try mobile hotspot |
+| `invalid signature` | Your `JWT_SECRET` doesn't match the team's. Fix `.env`, restart server, log in again |
+| Products not visible to others | Everyone must use the same `MONGODB_URI` |
 
 ---
 
-## Order APIs
-
-| Method | Endpoint |
-|---------|----------|
-| POST | /api/orders/place |
-| GET | /api/orders |
-| GET | /api/orders/:id |
-
----
-
-# Authentication
-
-Protected APIs require a JWT Token.
-
-Header:
-
-```
-Authorization: Bearer <JWT_TOKEN>
-```
-
-JWT token is generated after successful login.
-
----
-
-# Database
-
-MongoDB is used as the database.
-
-Collections:
-
-- Users
-- Products
-- Cart
-- Wishlist
-- Orders
-
----
-
-# Future Improvements
-
-- Payment Gateway Integration
-- Product Search
-- Product Filters
-- User Profile
-- Order Tracking
-- Admin Dashboard
-
----
-
-# Developed By
-
-**Kilari Sreeja**
-
-Backend Developer
-
-CampusCart E-commerce Platform
+**Developed by Kilari Sreeja — Backend Developer, CampusCart**

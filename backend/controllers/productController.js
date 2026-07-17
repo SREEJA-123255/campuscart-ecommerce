@@ -29,7 +29,7 @@ const addProduct = asyncHandler(async (req, res) => {
         seller: req.user.name,
     });
 
-    // Send product published email (non-blocking)
+    
     sendProductPublishedEmail(req.user, product);
 
     res.status(201).json({

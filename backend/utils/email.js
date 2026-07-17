@@ -12,9 +12,9 @@ const transporter = nodemailer.createTransport({
 
 /**
  * Send an email
- * @param {string} to - Recipient email
- * @param {string} subject - Email subject
- * @param {string} html - HTML body
+ * @param {string} to 
+ * @param {string} subject 
+ * @param {string} html 
  */
 async function sendEmail(to, subject, html) {
     try {
@@ -30,9 +30,8 @@ async function sendEmail(to, subject, html) {
     }
 }
 
-/**
- * Welcome / Registration email
- */
+
+
 async function sendRegistrationEmail(user) {
     const html = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 2px solid #222; border-radius: 12px; padding: 24px; background: #fff;">
@@ -50,9 +49,8 @@ async function sendRegistrationEmail(user) {
     await sendEmail(user.email, "Welcome to CampusCart – Registration Successful 🎉", html);
 }
 
-/**
- * Login notification email
- */
+
+
 async function sendLoginNotificationEmail(user) {
     const html = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 2px solid #222; border-radius: 12px; padding: 24px; background: #fff;">
@@ -66,9 +64,7 @@ async function sendLoginNotificationEmail(user) {
     await sendEmail(user.email, "Login Notification – CampusCart 🔐", html);
 }
 
-/**
- * Product published email
- */
+
 async function sendProductPublishedEmail(user, product) {
     const html = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 2px solid #222; border-radius: 12px; padding: 24px; background: #fff;">

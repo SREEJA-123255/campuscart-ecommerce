@@ -41,7 +41,7 @@ const registerUser = asyncHandler(async (req, res) => {
         password: hashedPassword,
     });
 
-    // Send registration email (non-blocking)
+    
     sendRegistrationEmail(user);
 
     res.status(201).json({
@@ -79,7 +79,7 @@ const loginUser = asyncHandler(async (req, res) => {
         throw new Error("Invalid password");
     }
 
-    // Send login notification email (non-blocking)
+    
     sendLoginNotificationEmail(user);
 
     res.status(200).json({
