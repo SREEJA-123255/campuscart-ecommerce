@@ -30,6 +30,9 @@ const productSchema = new mongoose.Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
         },
+        seller: {
+            type: String,
+        },
     },
     {
         timestamps: true,

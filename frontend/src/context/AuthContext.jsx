@@ -28,11 +28,7 @@ export function AuthProvider({ children }) {
 
   const register = async (name, email, mobile, password) => {
     try {
-      const data = await registerUser(name, email, mobile, password);
-      // Auto-login after registration
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("currentUser", JSON.stringify(data.user));
-      setUser(data.user);
+      await registerUser(name, email, mobile, password);
       return { success: true };
     } catch (err) {
       return { success: false, message: err.message };
@@ -57,4 +53,3 @@ export function AuthProvider({ children }) {
 export function useAuth() {
   return useContext(AuthContext);
 }
-

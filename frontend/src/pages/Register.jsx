@@ -26,9 +26,9 @@ function Register() {
     const result = await register(student.name, student.email, student.mobile, student.password);
     setLoading(false);
     if (result.success) {
-      setMessage("Registration Successful ✅");
+      setMessage("Registration Successful ✅ Please login now");
       setIsError(false);
-      setTimeout(() => navigate("/"), 1000);
+      setTimeout(() => navigate("/login"), 1500);
     } else {
       setMessage(result.message + " ⚠️");
       setIsError(true);

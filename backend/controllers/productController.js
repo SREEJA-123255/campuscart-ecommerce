@@ -26,6 +26,7 @@ const addProduct = asyncHandler(async (req, res) => {
         image,
         stock,
         user: req.user._id,
+        seller: req.user.name,
     });
 
     // Send product published email (non-blocking)
